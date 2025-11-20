@@ -7,16 +7,16 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             VStack(spacing: 20) {
-                Text("Jogo da Memória")
+                Text("Memory Game")
                     .font(.largeTitle)
                     .fontWeight(.bold)
                     .foregroundColor(.blue)
                     .padding(.top)
                 
                 HStack(spacing: 20) {
-                    StatView(label: "Movimentos", value: "\(gameViewModel.moves)")
-                    StatView(label: "Pares", value: "\(gameViewModel.pairsFound)/8")
-                    StatView(label: "Pontuação", value: "\(gameViewModel.score)")
+                    StatView(label: "Moves", value: "\(gameViewModel.moves)")
+                    StatView(label: "Pairs", value: "\(gameViewModel.pairsFound)/8")
+                    StatView(label: "Score", value: "\(gameViewModel.score)")
                 }
                 .padding(.horizontal)
                 
@@ -34,7 +34,7 @@ struct ContentView: View {
                 Button(action: {
                     gameViewModel.showResetAlert = true
                 }) {
-                    Text("Novo Jogo")
+                    Text("New Game")
                         .font(.headline)
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -47,19 +47,19 @@ struct ContentView: View {
             }
             .navigationBarHidden(true)
             .alert("Congratulations!", isPresented: $gameViewModel.isGameComplete) {
-                Button("Jogar Novamente") {
+                Button("Play Again") {
                     gameViewModel.startNewGame()
                 }
             } message: {
-                Text("Você completou o jogo!\nMovimentos: \(gameViewModel.moves)\nPontuação: \(gameViewModel.score)")
+                Text("You completed the game!\nMoves: \(gameViewModel.moves)\nScore: \(gameViewModel.score)")
             }
-            .alert("Novo Jogo", isPresented: $gameViewModel.showResetAlert) {
-                Button("Cancelar", role: .cancel) { }
-                Button("Sim") {
+            .alert("New Game", isPresented: $gameViewModel.showResetAlert) {
+                Button("Cancel", role: .cancel) { }
+                Button("Yes") {
                     gameViewModel.startNewGame()
                 }
             } message: {
-                Text("Deseja iniciar um novo jogo?")
+                Text("Do you want to start a new game?")
             }
         }
     }
@@ -133,7 +133,6 @@ struct MemoryCardView: View {
     }
 }
 
-// Swift wrapper para MemoryCard do Kotlin
 struct SwiftMemoryCard: Identifiable {
     let id: Int32
     let value: Int32
@@ -167,7 +166,6 @@ class MemoryGameViewModel: ObservableObject {
         game.flipCard(cardId: cardId)
         updateState()
         
-        // Se há 2 cartas viradas, aguarda antes de resetar
         let state = game.getState()
         if Int(state.flippedCards.size) == 2 {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {

@@ -38,7 +38,7 @@ fun MemoryGameScreen() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Jogo da Memória",
+            text = "Memory Game",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -52,9 +52,9 @@ fun MemoryGameScreen() {
                 .padding(vertical = 16.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            StatCard("Movimentos", gameState.moves.toString())
-            StatCard("Pares", "${gameState.pairsFound}/8")
-            StatCard("Pontuação", game.getScore().toString())
+            StatCard("Moves", gameState.moves.toString())
+            StatCard("Pair", "${gameState.pairsFound}/8")
+            StatCard("Score", game.getScore().toString())
         }
 
         // Game Grid
@@ -111,10 +111,10 @@ fun MemoryGameScreen() {
                 title = { Text("Parabéns! 🎉") },
                 text = {
                     Column {
-                        Text("Você completou o jogo!")
+                        Text("You completed the game!")
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("Movimentos: ${gameState.moves}")
-                        Text("Pontuação: ${game.getScore()}")
+                        Text("Moves: ${gameState.moves}")
+                        Text("Score: ${game.getScore()}")
                     }
                 },
                 confirmButton = {
@@ -134,8 +134,8 @@ fun MemoryGameScreen() {
         if (showResetDialog) {
             AlertDialog(
                 onDismissRequest = { showResetDialog = false },
-                title = { Text("Novo Jogo") },
-                text = { Text("Deseja iniciar um novo jogo?") },
+                title = { Text("New Game") },
+                text = { Text("Do you want start a new game?") },
                 confirmButton = {
                     TextButton(
                         onClick = {
@@ -151,7 +151,7 @@ fun MemoryGameScreen() {
                     TextButton(
                         onClick = { showResetDialog = false }
                     ) {
-                        Text("Não")
+                        Text("No")
                     }
                 }
             )
@@ -221,7 +221,6 @@ fun MemoryCardView(card: MemoryCard, onClick: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         if (rotation > 90f) {
-            // Mostra o valor da carta
             Text(
                 text = if (card.isFlipped || card.isMatched) card.value.toString() else "?",
                 fontSize = 24.sp,
@@ -229,7 +228,6 @@ fun MemoryCardView(card: MemoryCard, onClick: () -> Unit) {
                 color = contentColor
             )
         } else {
-            // Mostra o verso da carta
             Text(
                 text = "?",
                 fontSize = 24.sp,
